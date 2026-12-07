@@ -3,662 +3,1423 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harsh Baraiya | Elite Editor & Developer Portfolio</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Harsh Baraiya — Editor & Developer</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- AOS Scroll Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        cyberCyan: '#00f0ff',
-                        cyberPink: '#ff0055',
-                        darkBg: '#030712',
-                        panelBg: '#0b0f19',
-                        accentViolet: '#8b5cf6'
+                        ink:     '#0a0908',
+                        coal:    '#141210',
+                        slate1:  '#1c1917',
+                        bone:    '#f5f1ea',
+                        cream:   '#e8e2d6',
+                        gold:    '#c9a961',
+                        goldLt:  '#e4c88a',
+                        ember:   '#b8542a',
+                        moss:    '#6b7f5e'
                     },
                     fontFamily: {
-                        orbitron: ['Orbitron', 'sans-serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
+                        serif: ['Instrument Serif', 'serif'],
+                        sans:  ['Sora', 'sans-serif'],
+                        mono:  ['JetBrains Mono', 'monospace']
                     }
                 }
             }
         }
     </script>
+
     <style>
-        body {
-            background-color: #030712;
-            color: #ffffff;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            background: #0a0908;
+            color: #f5f1ea;
             overflow-x: hidden;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Sora', sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
-        .cinematic-bg {
-            background: linear-gradient(to bottom, rgba(3,7,18,0.92), rgba(3,7,18,0.99)), url('portfolio-bg.png.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-        .glass-panel {
-            background: rgba(11, 15, 25, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-            transition: all 0.3s ease;
-        }
-        .glass-panel:hover {
-            border-color: rgba(0, 240, 255, 0.7);
-            box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
-            transform: translateY(-4px);
-        }
-        .cyan-glow {
-            text-shadow: 0 0 25px rgba(0, 240, 255, 0.8);
-        }
-        
-        /* FULL SCREEN INTRO PAGE WITH intro.png.png ANIMATION */
-        #intro-screen {
+
+        /* ============ NOISE TEXTURE ============ */
+        body::before {
+            content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
+            z-index: 9998;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ============ AMBIENT GLOW ============ */
+        .ambient {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(140px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .ambient-1 { width: 700px; height: 700px; background: rgba(201, 169, 97, 0.08); top: -200px; left: -200px; }
+        .ambient-2 { width: 600px; height: 600px; background: rgba(184, 84, 42, 0.06); top: 40%; right: -250px; }
+        .ambient-3 { width: 800px; height: 800px; background: rgba(107, 127, 94, 0.05); bottom: -300px; left: 20%; }
+
+        /* ============ INTRO SCREEN (CINEMATIC) ============ */
+        #intro {
+            position: fixed;
+            inset: 0;
             z-index: 9999;
+            background: #0a0908;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            transition: opacity 1.2s cubic-bezier(0.65, 0, 0.35, 1),
+                        visibility 1.2s;
         }
-        .intro-bg-image {
+        #intro.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .intro-vignette {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(10,9,8,0.7) 70%, #0a0908 100%);
+            z-index: 1;
+        }
+        .intro-glow {
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            max-width: 800px;
+            max-height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201,169,97,0.15) 0%, transparent 65%);
+            animation: introGlow 8s ease-in-out infinite;
+            z-index: 0;
+        }
+        @keyframes introGlow {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50%      { transform: scale(1.2); opacity: 1; }
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 24px;
+        }
+
+        .intro-line {
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9a961, transparent);
+            margin: 0 auto 32px;
+            animation: lineExpand 1.4s ease-out 0.3s forwards;
+        }
+        @keyframes lineExpand { to { width: 120px; } }
+
+        .intro-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.4em;
+            color: #c9a961;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeUp 1s ease-out 0.6s forwards;
+        }
+
+        .intro-name {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(48px, 11vw, 140px);
+            line-height: 0.95;
+            font-weight: 400;
+            color: #f5f1ea;
+            margin: 24px 0 16px;
+            letter-spacing: -0.02em;
+        }
+        .intro-name .word {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+        }
+        .intro-name .word span {
+            display: inline-block;
+            transform: translateY(110%);
+            animation: wordRise 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+        }
+        .intro-name .word:nth-child(1) span { animation-delay: 0.8s; }
+        .intro-name .word:nth-child(2) span { animation-delay: 0.95s; }
+        .intro-name em {
+            font-style: italic;
+            color: #c9a961;
+        }
+
+        @keyframes wordRise { to { transform: translateY(0); } }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-sub {
+            font-family: 'Sora', sans-serif;
+            font-weight: 300;
+            font-size: clamp(13px, 1.5vw, 15px);
+            color: #a8a29a;
+            letter-spacing: 0.05em;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease-out 1.4s forwards;
+        }
+
+        .intro-enter {
+            margin-top: 56px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease-out 1.7s forwards;
+        }
+
+        .enter-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 40px;
+            background: transparent;
+            border: 1px solid rgba(201, 169, 97, 0.4);
+            border-radius: 100px;
+            color: #f5f1ea;
+            font-family: 'Sora', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .enter-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #c9a961;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+            z-index: -1;
+        }
+        .enter-btn:hover {
+            color: #0a0908;
+            border-color: #c9a961;
+            letter-spacing: 0.35em;
+        }
+        .enter-btn:hover::before { transform: scaleX(1); transform-origin: left; }
+        .enter-btn i {
+            font-size: 11px;
+            transition: transform 0.4s;
+        }
+        .enter-btn:hover i { transform: translateX(4px); }
+
+        /* ============ NAVBAR ============ */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+            border-bottom: 1px solid transparent;
+        }
+        .nav.scrolled {
+            padding: 14px 32px;
+            background: rgba(10, 9, 8, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom-color: rgba(245, 241, 234, 0.06);
+        }
+        .nav-logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 22px;
+            color: #f5f1ea;
+            letter-spacing: 0.02em;
+        }
+        .nav-logo em {
+            font-style: italic;
+            color: #c9a961;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            font-size: 12px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+        .nav-links a {
+            color: #a8a29a;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -6px;
+            width: 0; height: 1px;
+            background: #c9a961;
+            transition: width 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .nav-links a:hover { color: #f5f1ea; }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            padding: 11px 22px;
+            border: 1px solid rgba(201, 169, 97, 0.4);
+            border-radius: 100px;
+            color: #c9a961;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s;
+        }
+        .nav-cta:hover {
+            background: #c9a961;
+            color: #0a0908;
+        }
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 40px 80px;
+            position: relative;
+        }
+        .hero-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        @media (max-width: 900px) {
+            .hero { padding: 120px 24px 60px; }
+            .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.25em;
+            color: #c9a961;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+        .hero-eyebrow::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: #c9a961;
+        }
+
+        .hero-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(56px, 8.5vw, 130px);
+            line-height: 0.92;
+            letter-spacing: -0.03em;
+            font-weight: 400;
+            color: #f5f1ea;
+            margin-bottom: 32px;
+        }
+        .hero-title em {
+            font-style: italic;
+            color: #c9a961;
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #a8a29a;
+            max-width: 480px;
+            font-weight: 300;
+            margin-bottom: 44px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background: #c9a961;
+            color: #0a0908;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .btn-primary:hover {
+            background: #e4c88a;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -20px rgba(201, 169, 97, 0.5);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 28px;
+            border: 1px solid rgba(245, 241, 234, 0.15);
+            color: #f5f1ea;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s;
+        }
+        .btn-ghost:hover {
+            border-color: rgba(201, 169, 97, 0.5);
+            color: #c9a961;
+        }
+
+        /* ============ PROFILE IMAGE ============ */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        .profile-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 4/5;
+        }
+        .profile-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 200px 200px 24px 24px;
+            overflow: hidden;
+            background: #141210;
+            border: 1px solid rgba(201, 169, 97, 0.2);
+        }
+        .profile-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: brightness(0.7) contrast(1.1);
-            animation: cinematicPulse 6s ease-in-out infinite alternate;
-            z-index: -1;
+            filter: grayscale(20%) contrast(1.05);
+            transition: filter 0.6s, transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
         }
-        @keyframes cinematicPulse {
-            0% { transform: scale(1); filter: brightness(0.65) contrast(1.1); }
-            100% { transform: scale(1.06); filter: brightness(0.85) contrast(1.2); }
+        .profile-frame:hover img {
+            filter: grayscale(0%) contrast(1.1);
+            transform: scale(1.03);
         }
-        .fade-out {
-            opacity: 0;
-            visibility: hidden;
+        .profile-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(10,9,8,0.6) 100%);
+            pointer-events: none;
         }
 
-        .animated-profile {
-            transition: transform 0.4s ease;
-            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+        .profile-badge {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 18px;
+            background: rgba(10, 9, 8, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(201, 169, 97, 0.3);
+            border-radius: 100px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            color: #c9a961;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 2;
+            white-space: nowrap;
         }
-        .animated-profile:hover {
-            transform: scale(1.03);
-            box-shadow: 0 0 45px rgba(255, 0, 85, 0.7);
+        .profile-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #6b7f5e;
+            box-shadow: 0 0 8px #6b7f5e;
+            animation: pulse 2s infinite;
         }
-        .timeline-bar {
-            background: linear-gradient(90deg, #00f0ff, #8b5cf6, #ff0055);
-            height: 3px;
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
         }
-        ::-webkit-scrollbar {
-            width: 8px;
+
+        /* decorative ring */
+        .profile-ring {
+            position: absolute;
+            inset: -20px;
+            border-radius: 200px 200px 40px 40px;
+            border: 1px solid rgba(201, 169, 97, 0.12);
+            pointer-events: none;
+            animation: ringFloat 8s ease-in-out infinite;
         }
-        ::-webkit-scrollbar-track {
-            background: #030712;
+        @keyframes ringFloat {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-8px) rotate(1deg); }
         }
+
+        /* ============ MARQUEE STRIP ============ */
+        .marquee {
+            padding: 32px 0;
+            border-top: 1px solid rgba(245, 241, 234, 0.06);
+            border-bottom: 1px solid rgba(245, 241, 234, 0.06);
+            overflow: hidden;
+            white-space: nowrap;
+            background: #0a0908;
+            position: relative;
+        }
+        .marquee-track {
+            display: inline-block;
+            animation: scroll 40s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Instrument Serif', serif;
+            font-size: 28px;
+            font-style: italic;
+            color: #a8a29a;
+            margin: 0 32px;
+            letter-spacing: 0.02em;
+        }
+        .marquee-item.highlight { color: #c9a961; }
+        .marquee-dot {
+            color: #c9a961;
+            margin: 0 8px;
+            font-size: 16px;
+        }
+
+        /* ============ SECTION BASE ============ */
+        section {
+            padding: 120px 40px;
+            position: relative;
+            z-index: 1;
+        }
+        @media (max-width: 900px) {
+            section { padding: 80px 24px; }
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.25em;
+            color: #c9a961;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: #c9a961;
+        }
+
+        .section-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(42px, 6vw, 80px);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            font-weight: 400;
+            color: #f5f1ea;
+            margin-bottom: 20px;
+        }
+        .section-title em {
+            font-style: italic;
+            color: #c9a961;
+        }
+
+        .section-desc {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #8a8479;
+            max-width: 520px;
+            font-weight: 300;
+        }
+
+        /* ============ ABOUT ============ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 60px;
+        }
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        .about-text {
+            font-size: 17px;
+            line-height: 1.75;
+            color: #c9c3b8;
+            font-weight: 300;
+        }
+        .about-text strong {
+            color: #f5f1ea;
+            font-weight: 500;
+        }
+        .about-text em {
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+            font-size: 1.15em;
+            color: #c9a961;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .stat-card {
+            padding: 32px 24px;
+            border: 1px solid rgba(245, 241, 234, 0.08);
+            border-radius: 16px;
+            background: rgba(20, 18, 16, 0.5);
+            transition: all 0.4s;
+        }
+        .stat-card:hover {
+            border-color: rgba(201, 169, 97, 0.3);
+            transform: translateY(-3px);
+        }
+        .stat-num {
+            font-family: 'Instrument Serif', serif;
+            font-size: 44px;
+            color: #c9a961;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .stat-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            color: #8a8479;
+            text-transform: uppercase;
+        }
+
+        /* ============ SKILLS ============ */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 60px;
+        }
+        .skill-item {
+            padding: 28px 24px;
+            border: 1px solid rgba(245, 241, 234, 0.08);
+            border-radius: 16px;
+            background: rgba(20, 18, 16, 0.4);
+            transition: all 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9a961, transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .skill-item:hover {
+            border-color: rgba(201, 169, 97, 0.25);
+            background: rgba(20, 18, 16, 0.8);
+            transform: translateY(-4px);
+        }
+        .skill-item:hover::before { opacity: 1; }
+
+        .skill-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+        }
+        .skill-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: #f5f1ea;
+            letter-spacing: 0.01em;
+        }
+        .skill-pct {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #c9a961;
+        }
+        .skill-bar {
+            height: 2px;
+            background: rgba(245, 241, 234, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c9a961, #e4c88a);
+            border-radius: 2px;
+            width: 0;
+            transition: width 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .skill-cat {
+            margin-top: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            color: #5a564f;
+            text-transform: uppercase;
+        }
+
+        /* ============ PROJECTS ============ */
+        .projects-list {
+            margin-top: 60px;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 200px 120px;
+            gap: 32px;
+            align-items: center;
+            padding: 36px 0;
+            border-top: 1px solid rgba(245, 241, 234, 0.08);
+            transition: all 0.4s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        .project-row:last-child {
+            border-bottom: 1px solid rgba(245, 241, 234, 0.08);
+        }
+        .project-row:hover {
+            padding-left: 16px;
+            background: rgba(20, 18, 16, 0.3);
+        }
+        @media (max-width: 900px) {
+            .project-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 28px 0;
+            }
+        }
+
+        .project-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #5a564f;
+            letter-spacing: 0.1em;
+        }
+        .project-row:hover .project-num { color: #c9a961; }
+
+        .project-name {
+            font-family: 'Instrument Serif', serif;
+            font-size: 32px;
+            color: #f5f1ea;
+            letter-spacing: -0.01em;
+            transition: color 0.3s;
+        }
+        .project-row:hover .project-name { color: #c9a961; }
+
+        .project-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            color: #8a8479;
+            text-transform: uppercase;
+        }
+
+        .project-arrow {
+            display: flex;
+            justify-content: flex-end;
+            color: #5a564f;
+            font-size: 20px;
+            transition: all 0.4s;
+        }
+        .project-row:hover .project-arrow {
+            color: #c9a961;
+            transform: translate(4px, -4px);
+        }
+
+        /* ============ VIDEO STUDIO ============ */
+        .video-studio {
+            padding: 80px 60px;
+            border: 1px solid rgba(201, 169, 97, 0.15);
+            border-radius: 24px;
+            background: linear-gradient(180deg, rgba(20, 18, 16, 0.6), rgba(10, 9, 8, 0.4));
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        @media (max-width: 900px) {
+            .video-studio { padding: 40px 24px; }
+        }
+        .video-studio::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(184, 84, 42, 0.1), transparent 60%);
+            pointer-events: none;
+        }
+
+        .studio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .insta-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 28px;
+            background: #f5f1ea;
+            color: #0a0908;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            transition: all 0.4s;
+        }
+        .insta-cta:hover {
+            background: #c9a961;
+            transform: translateY(-2px);
+        }
+
+        /* ============ STUDIO INTRO TEXT ============ */
+        .studio-intro {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #a8a29a;
+            font-weight: 300;
+            max-width: 720px;
+            margin-bottom: 48px;
+            position: relative;
+            z-index: 1;
+        }
+        .studio-intro em {
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+            font-size: 1.15em;
+            color: #c9a961;
+        }
+        .studio-intro strong {
+            color: #f5f1ea;
+            font-weight: 500;
+        }
+
+        /* ============ VIDEO GRID (now text-only) ============ */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        @media (max-width: 900px) {
+            .video-grid { grid-template-columns: 1fr; }
+        }
+
+        .video-card {
+            padding: 36px 32px;
+            border-radius: 16px;
+            background: rgba(10, 9, 8, 0.6);
+            border: 1px solid rgba(245, 241, 234, 0.08);
+            transition: all 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+        .video-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9a961, transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .video-card:hover {
+            border-color: rgba(201, 169, 97, 0.35);
+            transform: translateY(-6px);
+            background: rgba(20, 18, 16, 0.9);
+            box-shadow: 0 30px 60px -30px rgba(0,0,0,0.8);
+        }
+        .video-card:hover::before { opacity: 1; }
+
+        .video-card-icon {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            color: #c9a961;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            display: block;
+        }
+        .video-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 26px;
+            color: #f5f1ea;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+        .video-desc {
+            font-size: 13px;
+            color: #8a8479;
+            line-height: 1.7;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        .video-insta-id {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            color: #c9a961;
+            padding-top: 16px;
+            border-top: 1px solid rgba(245, 241, 234, 0.08);
+            width: 100%;
+            transition: color 0.3s;
+        }
+        .video-insta-id i {
+            font-size: 13px;
+        }
+        .video-card:hover .video-insta-id {
+            color: #e4c88a;
+        }
+
+        /* ============ CONTACT ============ */
+        .contact-wrap {
+            text-align: center;
+            padding: 100px 40px;
+            border-radius: 32px;
+            background: linear-gradient(180deg, rgba(20, 18, 16, 0.8), rgba(10, 9, 8, 0.6));
+            border: 1px solid rgba(201, 169, 97, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-wrap::before {
+            content: '';
+            position: absolute;
+            top: -100px; left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 300px;
+            background: radial-gradient(ellipse, rgba(201, 169, 97, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+        @media (max-width: 900px) {
+            .contact-wrap { padding: 60px 24px; }
+        }
+
+        .contact-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(48px, 7vw, 96px);
+            line-height: 0.98;
+            letter-spacing: -0.02em;
+            color: #f5f1ea;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .contact-title em {
+            font-style: italic;
+            color: #c9a961;
+        }
+        .contact-sub {
+            font-size: 15px;
+            color: #a8a29a;
+            max-width: 480px;
+            margin: 0 auto 48px;
+            line-height: 1.7;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            border: 1px solid rgba(245, 241, 234, 0.15);
+            border-radius: 100px;
+            color: #f5f1ea;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 400;
+            transition: all 0.4s;
+        }
+        .contact-pill:hover {
+            border-color: #c9a961;
+            color: #c9a961;
+            transform: translateY(-2px);
+        }
+        .contact-pill i { font-size: 14px; }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid rgba(245, 241, 234, 0.06);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            color: #5a564f;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+        .footer em {
+            font-style: italic;
+            color: #c9a961;
+            font-family: 'Instrument Serif', serif;
+            font-size: 14px;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        /* ============ REVEAL ANIMATION ============ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.65, 0, 0.35, 1),
+                        transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0908; }
         ::-webkit-scrollbar-thumb {
-            background: #00f0ff;
+            background: #2a2622;
             border-radius: 4px;
         }
+        ::-webkit-scrollbar-thumb:hover { background: #c9a961; }
     </style>
 </head>
-<body class="selection:bg-cyberCyan selection:text-darkBg cinematic-bg">
 
-    <!-- FULL SCREEN INTRO PAGE WITH intro.png.png -->
-    <div id="intro-screen">
-        <img src="intro.png.png" alt="Intro Background" class="intro-bg-image">
-        <div class="absolute inset-0 bg-darkBg/40 backdrop-blur-[2px]"></div>
-        
-        <div class="relative z-10 text-center px-6 max-w-3xl space-y-6" data-aos="zoom-in" data-aos-duration="1000">
-            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-panel border border-cyberCyan/50 font-mono text-xs animate-pulse">
-                <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan"></span>
-                <span class="text-gray-200">SYSTEM INITIALIZED // STUDIO MODE</span>
-            </div>
-            <h1 class="font-orbitron font-black text-4xl sm:text-7xl tracking-wider uppercase text-white drop-shadow-2xl">
-                HARSH <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyberCyan to-cyberPink cyan-glow">BARAIYA</span>
+<body>
+
+    <!-- AMBIENT GLOWS -->
+    <div class="ambient ambient-1"></div>
+    <div class="ambient ambient-2"></div>
+    <div class="ambient ambient-3"></div>
+
+    <!-- ============ INTRO SCREEN ============ -->
+    <div id="intro">
+        <div class="intro-glow"></div>
+        <div class="intro-vignette"></div>
+        <div class="intro-content">
+            <div class="intro-line"></div>
+            <p class="intro-kicker">Portfolio — 2026</p>
+            <h1 class="intro-name">
+                <span class="word"><span>Harsh</span></span>
+                <span class="word"><span><em>Baraiya</em></span></span>
             </h1>
-            <p class="font-mono text-sm sm:text-lg text-gray-200 tracking-widest uppercase drop-shadow">
-                [ ELITE VIDEO EDITOR &bull; FULL-STACK DEVELOPER &bull; ROBOTICS ASPIRANT ]
-            </p>
-            <div class="pt-4">
-                <button onclick="enterPortfolio()" class="px-8 py-4 rounded-xl bg-gradient-to-r from-cyberCyan to-blue-600 text-darkBg font-orbitron font-extrabold text-sm tracking-widest uppercase hover:scale-105 transition transform shadow-2xl shadow-cyberCyan/60 cursor-pointer">
-                    ENTER DIGITAL UNIVERSE <i class="fas fa-play ml-2"></i>
+            <p class="intro-sub">Editor · Developer · Future Roboticist</p>
+            <div class="intro-enter">
+                <button class="enter-btn" onclick="enterPortfolio()">
+                    Enter Portfolio <i class="fas fa-arrow-right"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Navigation Bar -->
-    <nav class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-white/5 px-6 py-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="#" class="font-orbitron font-black text-xl tracking-wider text-cyberCyan cyan-glow flex items-center gap-2">
-                <i class="fas fa-code text-cyberPink"></i> HARSH<span class="text-white">.FX</span>
-            </a>
-            <div class="hidden md:flex items-center space-x-8 font-medium text-sm font-mono">
-                <a href="#about" class="hover:text-cyberCyan transition">01. ABOUT</a>
-                <a href="#skills" class="hover:text-cyberCyan transition">02. SKILLS</a>
-                <a href="#projects" class="hover:text-cyberCyan transition">03. PROJECTS</a>
-                <a href="#video-editing" class="hover:text-cyberCyan transition">04. VIDEO STUDIO</a>
-                <a href="#contact" class="hover:text-cyberCyan transition">05. CONTACT</a>
-            </div>
-            <a href="#contact" class="hidden md:inline-block px-5 py-2 rounded-lg bg-cyberCyan text-darkBg font-orbitron font-bold text-xs tracking-wider uppercase transition transform hover:scale-105 shadow-lg shadow-cyberCyan/30">
-                Let's Talk
-            </a>
+    <!-- ============ NAVBAR ============ -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo">Harsh <em>B.</em></a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Work</a>
+            <a href="#studio">Studio</a>
+            <a href="#contact">Contact</a>
         </div>
-        <div class="timeline-bar w-full"></div>
+        <a href="#contact" class="nav-cta">Get in Touch</a>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="min-h-screen flex items-center justify-center relative px-6 pt-28 pb-16">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center z-10">
-            
-            <div class="md:col-span-7 text-center md:text-left space-y-6" data-aos="fade-right" data-aos-duration="1000" data-aos-mirror="true">
-                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-panel border border-cyberCyan/40 font-mono text-xs">
-                    <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan animate-ping"></span>
-                    <span class="text-gray-300">SRCEM • RGPV University • B.Tech CSE</span>
-                </div>
-                
-                <h1 class="font-orbitron font-black text-4xl sm:text-6xl md:text-7xl tracking-tight uppercase leading-none">
-                    Harsh <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyberCyan to-cyberPink cyan-glow">Baraiya</span>
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+        <div class="hero-grid">
+            <div class="reveal">
+                <div class="hero-eyebrow">Available for Work</div>
+                <h1 class="hero-title">
+                    Harsh<br>
+                    <em>Baraiya.</em>
                 </h1>
-                
-                <p class="font-mono text-sm sm:text-base md:text-lg text-gray-300 tracking-wide">
-                    &gt; Full-Stack Developer &bull; Pro Video Editor &bull; <span class="text-cyberCyan font-bold">Robotics Engineer (Future)</span>
+                <p class="hero-desc">
+                    Full-stack developer and cinematic video editor based in India — bridging software engineering with visual storytelling. Currently building towards robotics.
                 </p>
-                
-                <p class="text-gray-400 text-sm md:text-base leading-relaxed max-w-xl font-sans">
-                    Bridging clean software code with high-end cinematic visual storytelling. Building autonomous systems, web apps, and professional edits.
-                </p>
-
-                <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-4">
-                    <a href="#projects" class="px-8 py-3.5 rounded-xl bg-cyberCyan text-darkBg font-orbitron font-bold text-sm tracking-wider uppercase hover:bg-cyan-400 transition shadow-lg shadow-cyberCyan/40">
-                        Explore Works
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">
+                        View Work <i class="fas fa-arrow-right"></i>
                     </a>
-                    <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="px-8 py-3.5 rounded-xl glass-panel font-orbitron font-bold text-sm tracking-wider uppercase hover:bg-white/5 transition flex items-center gap-2 border border-white/10">
-                        <i class="fab fa-instagram text-cyberPink"></i> @harshfx.exe
+                    <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="btn-ghost">
+                        <i class="fab fa-instagram"></i> @harshfx.exe
                     </a>
                 </div>
             </div>
 
-            <div class="md:col-span-5 flex justify-center" data-aos="fade-left" data-aos-duration="1000" data-aos-mirror="true">
-                <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-3xl p-3 glass-panel animated-profile overflow-hidden border-2 border-cyberCyan/50">
-                    <img src="profile.png.png" alt="Harsh Baraiya Profile" class="w-full h-full object-cover rounded-2xl filter contrast-110 brightness-105" loading="lazy">
-                    <div class="absolute bottom-5 left-5 bg-darkBg/90 px-3.5 py-1.5 rounded-lg text-xs font-mono text-cyberCyan border border-cyberCyan/40 backdrop-blur-md flex items-center gap-2">
-                        <i class="fas fa-video text-cyberPink"></i> EDITOR &amp; CSE DEV
+            <div class="hero-visual reveal">
+                <div class="profile-wrap">
+                    <div class="profile-ring"></div>
+                    <div class="profile-frame">
+                        <img src="profile.png.png" alt="Harsh Baraiya" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=750&fit=crop&crop=faces&grayscale'">
                     </div>
+                    <div class="profile-badge">B.Tech CSE · SRCEM</div>
                 </div>
             </div>
-
         </div>
     </header>
 
-    <!-- About Section -->
-    <section id="about" class="py-24 px-6 relative">
-        <div class="max-w-5xl mx-auto" data-aos="fade-up" data-aos-duration="1000" data-aos-mirror="true">
-            <div class="glass-panel rounded-3xl p-8 md:p-12 relative overflow-hidden border border-cyberCyan/30">
-                <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-cyberCyan/10 rounded-full blur-3xl pointer-events-none"></div>
-                
-                <h2 class="font-orbitron text-3xl font-bold mb-6 flex items-center gap-3">
-                    <span class="text-cyberCyan">01.</span> About Me
-                </h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-                    <div class="md:col-span-2 space-y-4 text-gray-300 leading-relaxed text-sm md:text-base font-sans">
-                        <p>
-                            Hello! I'm <strong class="text-white">Harsh Baraiya</strong>, currently pursuing my B.Tech in Computer Science & Engineering (CSE) at <strong class="text-white">SRCEM</strong> under <strong class="text-white">RGPV University</strong>, India.
-                        </p>
-                        <p>
-                            I have a dual passion: writing crisp code for software & web solutions, and crafting cinematic edits as a professional video editor. My long-term goal is to work as a <strong class="text-cyberCyan">Robotics Engineer</strong>, merging AI, electronics, and hardware automation.
-                        </p>
-                        <p class="text-xs text-gray-400 font-mono">
-                            // Status: Actively building projects, mastering Python/C++, and pushing creative boundaries on Instagram (@harshfx.exe).
-                        </p>
-                    </div>
-                    
-                    <div class="glass-panel p-6 rounded-2xl border border-cyberCyan/30 text-center space-y-3" data-aos="zoom-in" data-aos-delay="200">
-                        <div class="w-12 h-12 mx-auto rounded-full bg-cyberCyan/10 flex items-center justify-center text-cyberCyan text-xl">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <h3 class="font-orbitron font-bold text-base">Education</h3>
-                        <p class="text-xs text-gray-400">B.Tech CSE Student</p>
-                        <div class="pt-2 border-t border-white/10 text-xs font-semibold text-cyberCyan font-mono">SRCEM • RGPV Univ.</div>
-                    </div>
-                </div>
-            </div>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee">
+        <div class="marquee-track">
+            <span class="marquee-item highlight">Full-Stack Development</span>
+            <span class="marquee-dot">✦</span>
+            <span class="marquee-item">Cinematic Editing</span>
+            <span class="marquee-dot">✦</span>
+            <span class="marquee-item highlight">Robotics Engineering</span>
+            <span class="marquee-dot">✦</span>
+            <span class="marquee-item">AI & Automation</span>
+            <span class="marquee-dot">✦</span>
+            <span class="marquee-item highlight">Full-Stack Development</span>
+            <span class="marquee-dot">✦</span>
+            <span class="marquee-item">Cinematic Editing</span>
+            <span class="marquee-dot">✦</span>
+            <span class="marquee-item highlight">Robotics Engineering</span>
+            <span class="marquee-dot">✦</span>
+            <span class="marquee-item">AI & Automation</span>
+            <span class="marquee-dot">✦</span>
         </div>
-    </section>
+    </div>
 
-    <!-- Skills Section with Circular Animations -->
-    <section id="skills" class="py-24 px-6 relative">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16" data-aos="fade-up" data-aos-mirror="true">
-                <h2 class="font-orbitron text-3xl md:text-4xl font-black uppercase tracking-wider mb-3">
-                    Technical & Creative <span class="text-cyberCyan">Skills</span>
-                </h2>
-                <p class="text-gray-400 text-sm max-w-xl mx-auto font-mono">
-                    // Programming languages, dev frameworks, and professional video editing tools.
-                </p>
+    <!-- ============ ABOUT ============ -->
+    <section id="about">
+        <div class="container">
+            <div class="reveal">
+                <div class="section-label">01 — About</div>
+                <h2 class="section-title">A developer with a<br><em>cinematic eye.</em></h2>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6" data-aos="fade-up" data-aos-duration="1000" data-aos-mirror="true">
-                
-                <!-- Skill 1 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#00f0ff" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="30" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-cyberCyan">85%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">C++</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Language</span>
-                </div>
-
-                <!-- Skill 2 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#ff0055" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="40" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-cyberPink">90%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">Python / AI</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Core / AI</span>
-                </div>
-
-                <!-- Skill 3 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#8b5cf6" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="50" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-accentViolet">80%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">HTML / CSS</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Web Dev</span>
-                </div>
-
-                <!-- Skill 4 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#00f0ff" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="60" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-cyberCyan">75%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">MySQL</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Database</span>
-                </div>
-
-                <!-- Skill 5 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#ff0055" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="45" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-cyberPink">85%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">Git &amp; GitHub</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">VCS</span>
-                </div>
-
-                <!-- Skill 6 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#8b5cf6" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="25" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-accentViolet">95%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">Video Editing</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Creative</span>
-                </div>
-
-                <!-- Skill 7 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#00f0ff" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="30" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-cyberCyan">92%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">Reels &amp; Edits</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Content</span>
-                </div>
-
-                <!-- Skill 8 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#ff0055" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="70" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-cyberPink">70%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">Robotics</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Hardware</span>
-                </div>
-
-                <!-- Skill 9 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#8b5cf6" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="50" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-accentViolet">82%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">Automation</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Systems</span>
-                </div>
-
-                <!-- Skill 10 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#00f0ff" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="35" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-cyberCyan">88%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">AI Tools</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Innovation</span>
-                </div>
-
-                <!-- Skill 11 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#ff0055" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="30" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-cyberPink">90%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">VS Code</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">IDE</span>
-                </div>
-
-                <!-- Skill 12 -->
-                <div class="glass-panel p-5 rounded-2xl text-center group flex flex-col items-center justify-center">
-                    <div class="relative w-20 h-20 mb-3 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90">
-                            <circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
-                            <circle cx="40" cy="40" r="34" stroke="#8b5cf6" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="40" stroke-linecap="round" fill="transparent"/>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center font-orbitron font-bold text-sm text-accentViolet">88%</div>
-                    </div>
-                    <h3 class="font-orbitron font-semibold text-sm">Creation</h3>
-                    <span class="text-[10px] text-gray-400 uppercase tracking-widest font-mono">Media</span>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-24 px-6 relative">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16" data-aos="fade-up" data-aos-mirror="true">
-                <h2 class="font-orbitron text-3xl md:text-4xl font-black uppercase tracking-wider mb-3">
-                    Featured <span class="text-cyberCyan">Projects</span>
-                </h2>
-                <p class="text-gray-400 text-sm max-w-xl mx-auto font-mono">
-                    // Software engineering, AI assistant systems, and robotics frameworks.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" data-aos="fade-up" data-aos-duration="1000" data-aos-mirror="true">
-                <!-- Project 1 -->
-                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between border border-cyberCyan/30">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyberCyan/20 text-cyberCyan border border-cyberCyan/30">AI System</span>
-                            <i class="fas fa-robot text-xl text-cyberCyan"></i>
-                        </div>
-                        <h3 class="font-orbitron font-bold text-xl mb-2">Ziva AI Assistant</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-6 font-sans">
-                            An intelligent conversational and task automation assistant engineered in Python to simplify digital tasks.
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs font-mono text-gray-300">
-                        <span>Python</span>
-                        <span class="text-cyberCyan font-bold">ACTIVE</span>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between border border-white/10">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-accentViolet/20 text-accentViolet border border-accentViolet/30">Web Tech</span>
-                            <i class="fas fa-globe text-xl text-accentViolet"></i>
-                        </div>
-                        <h3 class="font-orbitron font-bold text-xl mb-2">Personal Portfolio</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-6 font-sans">
-                            A hyper-immersive responsive cinematic portfolio featuring glassmorphism and neon cyber aesthetics.
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs font-mono text-gray-300">
-                        <span>Tailwind / HTML</span>
-                        <span class="text-accentViolet font-bold">DEPLOYED</span>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between border border-white/10">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-purple-500/20 text-purple-400 border border-purple-500/30">Mini Apps</span>
-                            <i class="fas fa-code text-xl text-purple-400"></i>
-                        </div>
-                        <h3 class="font-orbitron font-bold text-xl mb-2">Python Mini Projects</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-6 font-sans">
-                            A collection of algorithmic utility scripts, automation tools, and logic builders.
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs font-mono text-gray-300">
-                        <span>Python Core</span>
-                        <span class="text-purple-400 font-bold">COMPLETED</span>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between border border-white/10 md:col-span-2 lg:col-span-3">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/20 text-amber-400 border border-amber-500/30">Future Vision</span>
-                            <i class="fas fa-microchip text-xl text-amber-400"></i>
-                        </div>
-                        <h3 class="font-orbitron font-bold text-xl mb-2">Robotics Experiments & Autonomous Systems</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-6 font-sans">
-                            Upcoming hardware robotics experiments merging microcontrollers, sensor integration, and intelligent automation as a stepping stone towards professional Robotics Engineering.
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs font-mono text-gray-300">
-                        <span>Hardware &amp; AI Integration</span>
-                        <span class="text-amber-400 font-bold">IN DEVELOPMENT</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Dedicated Video Editing Studio Section with Instagram ID & Video Showcase -->
-    <section id="video-editing" class="py-24 px-6 relative">
-        <div class="max-w-6xl mx-auto" data-aos="fade-up" data-aos-mirror="true">
-            <div class="glass-panel rounded-3xl p-8 md:p-12 border border-cyberPink/50 relative overflow-hidden">
-                <div class="absolute -right-20 -top-20 w-64 h-64 bg-cyberPink/10 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
-                    <div>
-                        <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyberPink/20 text-cyberPink border border-cyberPink/30 uppercase">Professional Video Editing Studio</span>
-                        <h2 class="font-orbitron text-3xl md:text-4xl font-bold mt-2">
-                            Instagram Reels &amp; <span class="text-cyberPink">Visual Edits</span>
-                        </h2>
-                    </div>
-                    <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyberPink to-rose-600 text-white font-orbitron font-bold text-xs uppercase hover:scale-105 transition shadow-lg shadow-cyberPink/40 flex items-center gap-2">
-                        <i class="fab fa-instagram"></i> @harshfx.exe (Instagram ID)
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Video Card 1 -->
-                    <div class="glass-panel rounded-2xl overflow-hidden border border-white/10 hover:border-cyberPink transition group">
-                        <div class="h-48 bg-panelBg flex items-center justify-center relative overflow-hidden">
-                            <div class="absolute inset-0 bg-gradient-to-t from-darkBg to-transparent opacity-80"></div>
-                            <i class="fas fa-play-circle text-5xl text-cyberPink group-hover:scale-125 transition duration-300 z-10"></i>
-                            <div class="absolute bottom-3 left-3 text-xs font-mono text-cyberCyan">00:00:15:00 / EDIT #1</div>
-                        </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="font-orbitron font-bold text-lg">Cinematic Montage &amp; Beat Sync</h3>
-                            <p class="text-xs text-gray-400 font-sans">High-energy edits featuring precision cutting, vibrant color grading, and custom effects.</p>
-                            <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="inline-flex items-center gap-2 text-xs font-mono text-cyberPink hover:underline pt-2">
-                                Watch on @harshfx.exe <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Video Card 2 -->
-                    <div class="glass-panel rounded-2xl overflow-hidden border border-white/10 hover:border-cyberPink transition group">
-                        <div class="h-48 bg-panelBg flex items-center justify-center relative overflow-hidden">
-                            <div class="absolute inset-0 bg-gradient-to-t from-darkBg to-transparent opacity-80"></div>
-                            <i class="fas fa-play-circle text-5xl text-cyberPink group-hover:scale-125 transition duration-300 z-10"></i>
-                            <div class="absolute bottom-3 left-3 text-xs font-mono text-cyberCyan">00:00:20:00 / EDIT #2</div>
-                        </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="font-orbitron font-bold text-lg">Cyberpunk &amp; Sci-Fi Visuals</h3>
-                            <p class="text-xs text-gray-400 font-sans">Futuristic aesthetic styling, glitch transitions, and immersive soundscape synchronization.</p>
-                            <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="inline-flex items-center gap-2 text-xs font-mono text-cyberPink hover:underline pt-2">
-                                Watch on @harshfx.exe <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Video Card 3 -->
-                    <div class="glass-panel rounded-2xl overflow-hidden border border-white/10 hover:border-cyberPink transition group">
-                        <div class="h-48 bg-panelBg flex items-center justify-center relative overflow-hidden">
-                            <div class="absolute inset-0 bg-gradient-to-t from-darkBg to-transparent opacity-80"></div>
-                            <i class="fas fa-play-circle text-5xl text-cyberPink group-hover:scale-110 transition duration-300 z-10"></i>
-                            <div class="absolute bottom-3 left-3 text-xs font-mono text-cyberCyan">00:00:30:00 / EDIT #3</div>
-                        </div>
-                        <div class="p-6 space-y-3">
-                            <h3 class="font-orbitron font-bold text-lg">AI &amp; Tech Creator Showcase</h3>
-                            <p class="text-xs text-gray-400 font-sans">Blending technical coding projects with smooth short-form storytelling edits.</p>
-                            <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="inline-flex items-center gap-2 text-xs font-mono text-cyberPink hover:underline pt-2">
-                                Watch on @harshfx.exe <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 px-6 relative">
-        <div class="max-w-4xl mx-auto" data-aos="zoom-in" data-aos-duration="1000" data-aos-mirror="true">
-            <div class="glass-panel rounded-3xl p-8 md:p-12 border border-cyberCyan/40 relative overflow-hidden text-center">
-                <div class="absolute -left-20 -top-20 w-64 h-64 bg-cyberCyan/10 rounded-full blur-3xl pointer-events-none"></div>
-
-                <h2 class="font-orbitron text-3xl md:text-4xl font-bold uppercase tracking-wider mb-4">
-                    Let's Build <span class="text-cyberCyan">Together</span>
-                </h2>
-                <p class="text-gray-400 text-sm max-w-lg mx-auto mb-10 font-sans">
-                    Whether you want to collaborate on code, discuss robotics engineering, or connect for video editing projects, my inbox is open!
+            <div class="about-grid">
+                <p class="about-text reveal">
+                    I'm <strong>Harsh Baraiya</strong>, a B.Tech Computer Science student at SRCEM (RGPV University). My work sits at the intersection of code and craft — I build fast, thoughtful web applications, and I tell stories through <em>cinematic video edits</em>.
+                    <br><br>
+                    My long-term vision is <strong>Robotics Engineering</strong> — where intelligent software meets physical hardware. Every project I take on is a step closer to that goal.
                 </p>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-10">
-                    <!-- Email -->
-                    <a href="mailto:Harshbaraiya439@gmail.com" class="glass-panel px-6 py-4 rounded-2xl flex items-center gap-4 hover:border-cyberCyan transition group text-left">
-                        <div class="w-10 h-10 rounded-xl bg-cyberCyan/10 flex items-center justify-center text-cyberCyan group-hover:scale-110 transition flex-shrink-0">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <div class="text-[10px] text-gray-500 uppercase tracking-widest font-mono">Email Me</div>
-                            <div class="text-xs font-semibold truncate">Harshbaraiya439@gmail.com</div>
-                        </div>
-                    </a>
-
-                    <!-- GitHub -->
-                    <a href="https://github.com/harshbaraiya439-cyber" target="_blank" class="glass-panel px-6 py-4 rounded-2xl flex items-center gap-4 hover:border-cyberCyan transition group text-left">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition flex-shrink-0">
-                            <i class="fab fa-github"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <div class="text-[10px] text-gray-500 uppercase tracking-widest font-mono">GitHub</div>
-                            <div class="text-xs font-semibold truncate">harshbaraiya439-cyber</div>
-                        </div>
-                    </a>
-
-                    <!-- LinkedIn -->
-                    <a href="https://www.linkedin.com/in/harsh-baraiya-a105b33b8/" target="_blank" class="glass-panel px-6 py-4 rounded-2xl flex items-center gap-4 hover:border-cyberCyan transition group text-left">
-                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:scale-110 transition flex-shrink-0">
-                            <i class="fab fa-linkedin-in"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <div class="text-[10px] text-gray-500 uppercase tracking-widest font-mono">LinkedIn</div>
-                            <div class="text-xs font-semibold truncate">Harsh Baraiya</div>
-                        </div>
-                    </a>
-
-                    <!-- Instagram Editing ID -->
-                    <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="glass-panel px-6 py-4 rounded-2xl flex items-center gap-4 hover:border-cyberCyan transition group text-left">
-                        <div class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-500 group-hover:scale-110 transition flex-shrink-0">
-                            <i class="fab fa-instagram"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <div class="text-[10px] text-gray-500 uppercase tracking-widest font-mono">Editing ID</div>
-                            <div class="text-xs font-semibold truncate">@harshfx.exe</div>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="text-xs text-gray-500 pt-6 border-t border-white/10 font-mono">
-                    &copy; 2026 Harsh Baraiya. All Rights Reserved. SRCEM • RGPV University, India.
+                <div class="about-stats reveal">
+                    <div class="stat-card">
+                        <div class="stat-num">12+</div>
+                        <div class="stat-lbl">Skills</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">4</div>
+                        <div class="stat-lbl">Projects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">95%</div>
+                        <div class="stat-lbl">Video Skill</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">2029</div>
+                        <div class="stat-lbl">Graduating</div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- JavaScript for AOS & Intro Dismiss -->
+    <!-- ============ SKILLS ============ -->
+    <section id="skills">
+        <div class="container">
+            <div class="reveal">
+                <div class="section-label">02 — Skills</div>
+                <h2 class="section-title">Tools of the<br><em>trade.</em></h2>
+                <p class="section-desc">A curated set of languages, frameworks, and creative tools I work with daily.</p>
+            </div>
+
+            <div class="skills-grid" id="skills-grid"></div>
+        </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects">
+        <div class="container">
+            <div class="reveal">
+                <div class="section-label">03 — Selected Work</div>
+                <h2 class="section-title">Projects &<br><em>experiments.</em></h2>
+            </div>
+
+            <div class="projects-list reveal">
+                <a href="https://github.com/harshbaraiya439-cyber" target="_blank" class="project-row">
+                    <span class="project-num">01</span>
+                    <span class="project-name">Ziva AI Assistant</span>
+                    <span class="project-tag">Python · AI</span>
+                    <span class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a href="#" class="project-row">
+                    <span class="project-num">02</span>
+                    <span class="project-name">3D Personal Portfolio</span>
+                    <span class="project-tag">Three.js · Tailwind</span>
+                    <span class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a href="https://github.com/harshbaraiya439-cyber" target="_blank" class="project-row">
+                    <span class="project-num">03</span>
+                    <span class="project-name">Python Utilities</span>
+                    <span class="project-tag">Automation · CLI</span>
+                    <span class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a href="#" class="project-row">
+                    <span class="project-num">04</span>
+                    <span class="project-name">Autonomous Robotics</span>
+                    <span class="project-tag">Hardware · AI</span>
+                    <span class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ VIDEO STUDIO ============ -->
+    <section id="studio">
+        <div class="container">
+            <div class="reveal video-studio">
+                <div class="studio-header">
+                    <div>
+                        <div class="section-label">04 — Video Studio</div>
+                        <h2 class="section-title">Cinematic<br><em>edits.</em></h2>
+                    </div>
+                    <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="insta-cta">
+                        <i class="fab fa-instagram"></i> @harshfx.exe
+                    </a>
+                </div>
+
+                <p class="studio-intro">
+                    Editing isn't just cutting clips — it's <em>architecture of emotion</em>. Every cut, every beat-drop, every color grade is intentional. I specialize in <strong>high-retention short-form content</strong>, cinematic montages, and brand visuals that don't just look good — they <strong>feel</strong> unforgettable. From aggressive beat-syncs to smooth slow-motion storytelling, I craft edits that make people stop scrolling and watch again.
+                </p>
+
+                <div class="video-grid">
+                    <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="video-card">
+                        <span class="video-card-icon">// Signature</span>
+                        <h3 class="video-title">Cinematic Montage</h3>
+                        <p class="video-desc">High-energy cuts, precision color grading, and immersive sound design — crafted for maximum impact and retention.</p>
+                        <span class="video-insta-id"><i class="fab fa-instagram"></i> @harshfx.exe</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="video-card">
+                        <span class="video-card-icon">// Aesthetic</span>
+                        <h3 class="video-title">Cyberpunk Visuals</h3>
+                        <p class="video-desc">Futuristic aesthetics, glitch transitions, and neon-soaked frames — visual storytelling for the digital age.</p>
+                        <span class="video-insta-id"><i class="fab fa-instagram"></i> @harshfx.exe</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="video-card">
+                        <span class="video-card-icon">// Creator</span>
+                        <h3 class="video-title">AI & Tech Showcase</h3>
+                        <p class="video-desc">Short-form storytelling that blends technical depth with smooth pacing — built for tech creators and brands.</p>
+                        <span class="video-insta-id"><i class="fab fa-instagram"></i> @harshfx.exe</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-wrap reveal">
+                <h2 class="contact-title">Let's create<br><em>something.</em></h2>
+                <p class="contact-sub">Open to collaborations in web development, video editing, and robotics research.</p>
+                <div class="contact-links">
+                    <a href="mailto:Harshbaraiya439@gmail.com" class="contact-pill">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                    <a href="https://github.com/harshbaraiya439-cyber" target="_blank" class="contact-pill">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/harsh-baraiya-a105b33b8/" target="_blank" class="contact-pill">
+                        <i class="fab fa-linkedin-in"></i> LinkedIn
+                    </a>
+                    <a href="https://www.instagram.com/harshfx.exe/" target="_blank" class="contact-pill">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        Designed & Built by <em>Harsh Baraiya</em> · © 2026 · SRCEM · RGPV
+    </footer>
+
     <script>
-        AOS.init({
-            once: false,
-            mirror: true,
-            offset: 100,
-            duration: 800,
-        });
+    /* ============ SKILLS DATA (HTML/CSS/JS removed) ============ */
+    const skills = [
+        { name: 'C++', level: 85, cat: 'Language' },
+        { name: 'Python', level: 90, cat: 'Core · AI' },
+        { name: 'MySQL', level: 75, cat: 'Database' },
+        { name: 'Git & GitHub', level: 85, cat: 'Version Control' },
+        { name: 'Video Editing', level: 95, cat: 'Creative' },
+        { name: 'Reels & Shorts', level: 92, cat: 'Content' },
+        { name: 'Robotics', level: 70, cat: 'Hardware' },
+        { name: 'Automation', level: 82, cat: 'Systems' },
+        { name: 'AI Tools', level: 88, cat: 'Innovation' },
+        { name: 'UI / UX', level: 80, cat: 'Design' }
+    ];
 
-        function enterPortfolio() {
-            const intro = document.getElementById('intro-screen');
-            intro.classList.add('fade-out');
-        }
+    const grid = document.getElementById('skills-grid');
+    skills.forEach((s, i) => {
+        const div = document.createElement('div');
+        div.className = 'skill-item reveal';
+        div.style.transitionDelay = `${i * 0.05}s`;
+        div.innerHTML = `
+            <div class="skill-top">
+                <span class="skill-name">${s.name}</span>
+                <span class="skill-pct">${s.level}%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-fill" data-level="${s.level}"></div>
+            </div>
+            <div class="skill-cat">${s.cat}</div>
+        `;
+        grid.appendChild(div);
+    });
+
+    /* ============ LENIS SMOOTH SCROLL ============ */
+    const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smooth: true
+    });
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    /* ============ ANCHOR LINKS ============ */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                lenis.scrollTo(target);
+            }
+        });
+    });
+
+    /* ============ REVEAL ON SCROLL ============ */
+    const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+
+                entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+                    setTimeout(() => {
+                        bar.style.width = bar.dataset.level + '%';
+                    }, 300);
+                });
+
+                revealObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* ============ NAVBAR SCROLL ============ */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ============ INTRO ============ */
+    function enterPortfolio() {
+        const intro = document.getElementById('intro');
+        intro.classList.add('done');
+        setTimeout(() => intro.style.display = 'none', 1300);
+
+        document.querySelectorAll('.hero .reveal').forEach((el, i) => {
+            setTimeout(() => el.classList.add('in'), i * 200);
+        });
+    }
+
+    console.log('%c✦ Harsh Baraiya Portfolio', 'color: #c9a961; font-size: 16px; font-family: serif; font-style: italic;');
     </script>
+
 </body>
 </html>
